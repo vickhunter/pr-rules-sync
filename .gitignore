@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor directories and files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Workspace / eval artifacts (not part of the published skill)
+*-workspace/
+iteration-*/
+benchmark.json
+benchmark.md
+feedback.json

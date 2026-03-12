@@ -1,0 +1,58 @@
+{
+  "skill_name": "pr-rules-sync",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I want to sync AI rules from my GitHub repo. The repo is acme-corp/payments-api and I want to update my CLAUDE.md. I don't have the gh CLI set up right now, so here's a sample of review comments I exported manually from our last 30 PRs:\n\n--- PR #142 (merged, 8 comments) ---\nReviewer @sarah: 'You're not awaiting this Promise.all() call, this will silently swallow errors'\nReviewer @sarah: 'Same issue here — if the DB call throws, the error gets swallowed and we return 200'\nReviewer @mike: 'We should use our internal logger (import { logger } from \"../utils/logger\") not console.log'\n\n--- PR #138 (merged, 6 comments) ---\nReviewer @mike: 'Variable name `data` is too generic — what kind of data? `paymentData` or `transactionResult` would be clearer'\nReviewer @sarah: 'Again with the unhandled promise rejection here — you need a try/catch or .catch()'\nReviewer @mike: 'This service is importing from the controller layer — services should never import from controllers'\n\n--- PR #135 (merged, 11 comments) ---\nReviewer @lisa: 'We never validate that `userId` is a valid UUID before passing it to the DB query — SQL injection risk'\nReviewer @sarah: 'I keep seeing unhandled async errors across the codebase. Can we make this a team rule?'\nReviewer @lisa: 'Missing test for the null payment case — what happens when `paymentMethod` is null?'\nReviewer @mike: 'Same as before — use logger not console'\nReviewer @lisa: 'The `res` variable name is unclear — is this the HTTP response or the DB result? Please rename'\n\n--- PR #131 (merged, 4 comments) ---\nReviewer @mike: 'This controller is directly calling the database — we should go through the service layer'\nReviewer @lisa: 'There's no test for the edge case when the array is empty'\nReviewer @sarah: 'Rename `tmp` to something descriptive'\n\n--- PR #128 (merged, 7 comments) ---\nReviewer @lisa: 'User-controlled input passed directly to the query without validation again'\nReviewer @mike: 'Services importing from controllers again — this is the third time I've flagged this'\nReviewer @sarah: 'No error boundary on this async function'\n\nBased on this, please generate the CLAUDE.md rules section.",
+      "expected_output": "A well-structured CLAUDE.md section titled '## Inferred from PR Review History' with categorized rules including: (1) Error Handling rule about always handling async errors/promise rejections with example, (2) Architecture rule about services not importing from controllers, (3) Naming rule about avoiding generic variable names like data/res/tmp, (4) Security rule about validating user input before DB queries, (5) Logging rule about using the internal logger not console.log, (6) Testing rule about edge cases. Each rule should have a Rule statement, Why explanation, and code example.",
+      "files": [],
+      "expectations": [
+        "The output contains a section header '## Inferred from PR Review History'",
+        "The output includes a rule about handling async errors or promise rejections",
+        "The output includes a rule about services not importing from controllers",
+        "The output includes a rule about avoiding generic variable names (data, res, tmp)",
+        "The output includes a rule about validating user input before database queries",
+        "The output includes a rule about using the internal logger instead of console.log",
+        "The output includes a rule about testing edge cases (null, empty array)",
+        "Each rule includes a code example or snippet illustrating the pattern",
+        "Rules are written in the imperative (e.g. 'Always...', 'Never...', 'Use...')",
+        "The output mentions how many PRs were analyzed"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Hey, I want to update my .cursorrules file from our frontend repo's PR history. The repo is myteam/react-dashboard. I can use the gh CLI. Set it up so you're using gh to fetch the PRs. I care most about React and TypeScript patterns since that's what gets flagged most. Can you walk me through what you'd do and produce a sample output? Here's what the gh commands would return for our top 3 most-commented PRs:\n\nPR #89 review comments:\n- @dev1: 'You should use `const [state, setState] = useState<PaymentStatus>()` — always type your state hooks'\n- @dev2: 'This useEffect has `userId` in the closure but it's not in the dependency array — this will cause stale closure bugs'\n- @dev1: 'We use React Query for data fetching, not raw useEffect + fetch. Please refactor'\n- @dev2: 'Component is doing too much — extract the form logic into a custom hook'\n\nPR #85 review comments:\n- @dev2: 'Same stale closure issue — missing dependency in useEffect'\n- @dev1: 'The `any` type defeats the purpose of TypeScript — even `unknown` is better. At minimum use a generic'\n- @dev3: 'Prop drilling 4 levels deep — this should use context or React Query cache'\n- @dev2: 'No loading state handling — the UI just hangs. All async operations need loading + error states'\n\nPR #82 review comments:\n- @dev1: 'Missing TypeScript type on this prop — we don't allow implicit any in this codebase'\n- @dev3: 'Again using raw fetch instead of our React Query setup'\n- @dev2: 'Loading state missing again on this async call'\n- @dev1: 'This logic belongs in a custom hook, not directly in the component'\n\nProduce the .cursorrules output.",
+      "expected_output": "A .cursorrules section with React/TypeScript-specific rules including: (1) Always type useState hooks with generics, (2) All useEffect dependencies must be complete — stale closures cause bugs, (3) Use React Query for data fetching not raw useEffect+fetch, (4) Extract complex logic into custom hooks, (5) Never use 'any' type — use specific types or 'unknown', (6) Always handle loading and error states for async operations. Rules should be written imperatively, with code examples showing before/after.",
+      "files": [],
+      "expectations": [
+        "The output includes a rule about typing useState hooks with TypeScript generics",
+        "The output includes a rule about complete useEffect dependency arrays to avoid stale closures",
+        "The output includes a rule about using React Query instead of raw fetch/useEffect for data fetching",
+        "The output includes a rule about extracting logic into custom hooks",
+        "The output includes a rule about avoiding the 'any' TypeScript type",
+        "The output includes a rule about handling loading and error states for async operations",
+        "Each rule includes a code example or snippet",
+        "The output is formatted appropriately for a .cursorrules file",
+        "Rules are specific to React/TypeScript — not generic programming advice"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My CLAUDE.md already has some rules in it. I want to update it with patterns from our repo github.com/startup/backend. Here's my current CLAUDE.md:\n\n```\n# Project Rules\n\n## General\n- Use TypeScript strict mode\n- Prefer functional components\n- Write tests for all new features\n```\n\nAnd here are review patterns from our recent PRs (I'm giving you the already-summarized patterns since I ran the gh commands):\n\nPattern 1 (appeared in 8 PRs): Reviewers keep asking for Zod validation schemas on all API endpoints — currently people are just trusting that Express will pass the right types.\n\nPattern 2 (appeared in 5 PRs): Error responses should use our standard ErrorResponse type from shared/types, not custom ad-hoc objects.\n\nPattern 3 (appeared in 6 PRs): Database transactions are not being used for multi-step operations — if the second step fails, data is left in a bad state.\n\nPattern 4 (appeared in 4 PRs): Reviewers always ask to move business logic out of route handlers into service classes.\n\nPattern 5 (appeared in 3 PRs): Console.error being used instead of the Pino logger we set up.\n\nUpdate the CLAUDE.md correctly — preserve my existing content and add a clean new section.",
+      "expected_output": "The CLAUDE.md output should: (1) Preserve the original 3 rules exactly as written at the top, (2) Add a clearly-marked '## Inferred from PR Review History' section at the bottom separated by ---, (3) NOT modify or duplicate the existing rules, (4) Include all 5 patterns as actionable rules with Why explanations, (5) The Zod validation rule should mention all API endpoints, (6) The transactions rule should explain the data consistency risk. The existing content must be untouched.",
+      "files": [],
+      "expectations": [
+        "The output preserves the original '# Project Rules' header exactly",
+        "The output preserves the original 3 rules (TypeScript strict mode, functional components, write tests) without modification",
+        "The output contains a '## Inferred from PR Review History' section",
+        "The original content and the new section are separated by a '---' divider",
+        "The output includes a rule about Zod validation on API endpoints",
+        "The output includes a rule about using the ErrorResponse type from shared/types",
+        "The output includes a rule about using database transactions for multi-step operations",
+        "The output includes a rule about keeping business logic in service classes, not route handlers",
+        "The output includes a rule about using Pino logger instead of console.error",
+        "The existing rules are not duplicated in the new section"
+      ]
+    }
+  ]
+}
